@@ -22,8 +22,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>SIGA • Governança Institucional</title>
 <style id="siga-shell-css">
-:root{--az:#2A2D31;--az2:#C8382D;--fd:#F6F3EF;--cd:#FFFFFF;--ln:#DCD5CC;--tx:#2A2D31;--mu:#5E6166;--er:#A42323;--ok:#1D6B3A;--btx:#FFFFFF}
-@media (prefers-color-scheme: dark){:root{--az:#C8382D;--az2:#F0624F;--fd:#1F2124;--cd:#2A2D31;--ln:#3C4046;--tx:#F6F3EF;--mu:#B8B3AC;--er:#F08A80;--ok:#7CC79A;--btx:#FFFFFF}}
+/* tokens v2 (tokens-v2/siga-tokens-v2.css): claro */
+:root{--acao:#C8382D;--acao-h:#A82E26;--acao-tx:#FFFFFF;--fd:#F6F3EF;--cd:#FFFFFF;--ln:#E4DFD8;--bc:#6F6B66;--tx:#2A2D31;--mu:#5B5652;--lk:#2A2D31;--er:#7A1E32;--ok:#1B6B38;--am:#9C4E14}
+/* escuro: superfície #272A2E; primário = coral claro com texto #1F2124; link = texto secundário */
+@media (prefers-color-scheme: dark){:root{--acao:#F0624F;--acao-h:#F38574;--acao-tx:#1F2124;--fd:#1F2124;--cd:#272A2E;--ln:#3A3E43;--bc:#9A958F;--tx:#F6F3EF;--mu:#B4AFA8;--lk:#B4AFA8;--er:#E8A0AE;--ok:#8FCB9A;--am:#F0C48A}}
 .sh-marca-esc{display:none}@media (prefers-color-scheme: dark){.sh-marca-cla{display:none}.sh-marca-esc{display:block}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--fd);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,18 +35,23 @@ html,body{margin:0;background:var(--fd);color:var(--tx);font:16px/1.45 system-ui
 .sh-marca{height:40px;width:auto;max-width:100%;margin:0 0 18px}
 .sh-card p.sub{margin:0 0 18px;color:var(--mu);font-size:14px}
 .sh-card label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
-.sh-card input{width:100%;font:inherit;padding:12px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--tx)}
-.sh-card input:focus{outline:2px solid var(--az2);outline-offset:1px}
-.sh-btn{display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:var(--az);color:var(--btx);font:inherit;font-weight:600;cursor:pointer;min-height:48px}
+.sh-card input{width:100%;font:inherit;padding:12px;border:1px solid var(--bc);border-radius:8px;background:var(--cd);color:var(--tx)}
+.sh-card input:focus{outline:2px solid var(--acao);outline-offset:1px}
+.sh-btn{display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:var(--acao);color:var(--acao-tx);font:inherit;font-weight:600;cursor:pointer;min-height:48px}
+.sh-btn:hover:not([disabled]){background:var(--acao-h)}
+.sh-btn:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
 .sh-btn[disabled]{opacity:.6;cursor:wait}
-.sh-link{background:none;border:0;color:var(--az2);font:inherit;font-size:14px;padding:10px 0 0;cursor:pointer;text-decoration:underline}
+/* links do login: grafite (claro) / texto secundário (escuro), sublinhados; coral só em hover e foco */
+.sh-link{background:none;border:0;color:var(--lk);font:inherit;font-size:14px;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.sh-link:hover,.sh-link:focus-visible{color:var(--acao)}
+.sh-link:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
 .sh-msg{margin-top:14px;font-size:14px;min-height:1em}
 .sh-msg.er{color:var(--er)}.sh-msg.ok{color:var(--ok)}
 .sh-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sh-hint{font-size:12px;color:var(--mu);margin-top:4px}
 .sh-load{text-align:center;color:var(--mu)}
 #siga-pill{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;font:12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;background:var(--cd);border:1px solid var(--ln);color:var(--mu);box-shadow:0 1px 3px rgba(0,0,0,.12);pointer-events:none;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#siga-pill.ok::before{content:"● ";color:var(--ok)}#siga-pill.sv::before{content:"● ";color:#b7791f}#siga-pill.of::before{content:"● ";color:var(--er)}
+#siga-pill.ok::before{content:"● ";color:var(--ok)}#siga-pill.sv::before{content:"● ";color:var(--am)}#siga-pill.of::before{content:"● ";color:var(--er)}
 /* no online, o estado de sincronização é o selo da casca; o selo «Local» do arquivo não se aplica */
 .topbar .sync-status{display:none!important}
 @media (max-width:600px){#siga-pill{bottom:calc(70px + env(safe-area-inset-bottom))}}
